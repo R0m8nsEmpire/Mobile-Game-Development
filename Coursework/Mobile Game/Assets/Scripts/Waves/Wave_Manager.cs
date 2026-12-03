@@ -12,6 +12,8 @@ public class Wave_Manager : MonoBehaviour
     public static Wave_Manager instance;
     private int waveNumber = 1;
     [SerializeField] TextMeshProUGUI waveNumberText;
+
+    public int CashToGive;
     private void Awake()
     {
         if( instance != null)
@@ -25,6 +27,7 @@ public class Wave_Manager : MonoBehaviour
     }
     private void Start()
     {
+        CashToGive = 0;
         waveNumber = 1;
         waveNumberText.text = "Wave: " + waveNumber;
     }
@@ -74,5 +77,9 @@ public class Wave_Manager : MonoBehaviour
                 NextWave();
             }
         }
+    }
+    public void ResetGame()
+    {
+
     }
 }

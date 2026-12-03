@@ -2014,7 +2014,7 @@ GameObject:
   - component: {fileID: 843887748}
   m_Layer: 7
   m_Name: Shield 3
-  m_TagString: Untagged
+  m_TagString: Defence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2183,7 +2183,7 @@ GameObject:
   - component: {fileID: 861845057}
   m_Layer: 8
   m_Name: PLANET SPRITE
-  m_TagString: Untagged
+  m_TagString: Planet
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3035,6 +3035,7 @@ MonoBehaviour:
   spawnDelay: 5
   autoWave: 0
   waveNumberText: {fileID: 2009104683}
+  CashToGive: 0
 --- !u!1 &1122870156
 GameObject:
   m_ObjectHideFlags: 0
@@ -4044,7 +4045,7 @@ GameObject:
   - component: {fileID: 1678586558}
   m_Layer: 7
   m_Name: Shield 2
-  m_TagString: Untagged
+  m_TagString: Defence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4276,7 +4277,7 @@ GameObject:
   - component: {fileID: 1774103294}
   m_Layer: 7
   m_Name: Shield 4
-  m_TagString: Untagged
+  m_TagString: Defence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4442,7 +4443,7 @@ GameObject:
   - component: {fileID: 1776225795}
   m_Layer: 7
   m_Name: Shield 1
-  m_TagString: Untagged
+  m_TagString: Defence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

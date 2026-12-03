@@ -9,6 +9,10 @@ public class Enemy_Collision : MonoBehaviour
             Missile_Spawner.instance.targetedEnemies.Remove(gameObject);
         }
         //If the player hits something then disable it
+        if (collision.gameObject.CompareTag("Defence"))
+        {
+            Wave_Manager.instance.CashToGive += 100;
+        }
         gameObject.SetActive(false);
     }
 }

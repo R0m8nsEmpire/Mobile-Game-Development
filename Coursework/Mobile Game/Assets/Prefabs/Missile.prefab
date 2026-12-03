@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 3561447441728112476}
   m_Layer: 7
   m_Name: Missile
-  m_TagString: Untagged
+  m_TagString: Defence
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
