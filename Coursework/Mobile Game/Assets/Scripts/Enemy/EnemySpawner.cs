@@ -14,6 +14,8 @@ public class EnemySpawner : MonoBehaviour
     public List<GameObject> enemyType1 = new List<GameObject>();
     //Camera game object
     public GameObject camObj;
+    //Camera component
+    private Camera cam;
     //Screen Size
     [HideInInspector]
     public float spawnDistanceX = 6;
@@ -48,10 +50,13 @@ public class EnemySpawner : MonoBehaviour
             enemyType1.Add(obj);
             obj.name = "Enemy1 " + i;
         }
+    }
+    private void Update()
+    {
         //Get the camera and set the spawn distances to spawn off camera.
-        Camera cam = camObj.GetComponent<Camera>();
-        spawnDistanceY = cam.orthographicSize + 1;
-        spawnDistanceX = (cam.orthographicSize * cam.aspect) + 1;
+        cam = camObj.GetComponent<Camera>();
+        spawnDistanceY = cam.orthographicSize + 0.5f;
+        spawnDistanceX = (cam.orthographicSize * cam.aspect) + 0.5f;
     }
     public void StartWave(float delay, int amount)
     {
@@ -59,6 +64,7 @@ public class EnemySpawner : MonoBehaviour
     }
     public IEnumerator SpawnEnemies(float spawnDelay, int amountToSpawn)
     {
+        Debug.Log("Start spawning enemies");
         while (amountToSpawn > enemiesSpawned)
         {
             //Get an enemy from the object pool
@@ -76,8 +82,8 @@ public class EnemySpawner : MonoBehaviour
             }
             yield return new WaitForSeconds(spawnDelay);
         }
-        Wave_Manager.instance.WaveFinished();
         spawningEnemies = null;
+        Wave_Manager.instance.WaveFinished();
         yield return null;
     }
     //Get an object pooled enemy type 1
