@@ -1,0 +1,85 @@
+using UnityEngine;
+using TMPro;
+using Unity.VisualScripting;
+
+public class Wave_Manager : MonoBehaviour
+{
+    public int amountOfEnemiesToSpawn = 5;
+    public float spawnDelay = 5;
+
+    public bool autoWave = false;
+
+    public static Wave_Manager instance;
+    private int waveNumber = 1;
+    [SerializeField] TextMeshProUGUI waveNumberText;
+
+    public int CashToGive;
+    private void Awake()
+    {
+        if( instance != null)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            instance = this;
+        }
+    }
+    private void Start()
+    {
+        CashToGive = 0;
+        waveNumber = 1;
+        waveNumberText.text = "Wave: " + waveNumber;
+    }
+    public void AutoWave()
+    {
+        autoWave = !autoWave;
+        if (EnemySpawner.instance.spawningEnemies == null)
+        {
+            NextWave();
+        }
+    }
+    public void NextWave()
+    {
+        //If enemies are not spawning, then start spawning enemies
+        if(EnemySpawner.instance.spawningEnemies == null && waveNumber != 10)
+        {
+            Debug.Log("Next wave");
+            EnemySpawner.instance.StartWave(spawnDelay, amountOfEnemiesToSpawn);
+        }
+    }
+    public void WaveFinished()
+    {
+        //End of wave stuff
+        Debug.Log("Wave Over");
+        waveNumber++;
+        waveNumberText.text = "Wave: " + waveNumber;
+        //Check end of planet stuff
+        if(waveNumber > 10)
+        {
+            Debug.Log("End Of Planet");
+        }
+        else
+        {
+            //New wave stuff
+            //If wave is 10 then spawn MORE enemies and DECREASE the spawn delay
+            if (waveNumber == 10)
+            {
+                amountOfEnemiesToSpawn += 15;
+                spawnDelay--;
+            }
+            else
+            {
+                amountOfEnemiesToSpawn += 5;
+            }
+            if (autoWave && waveNumber < 10)
+            {
+                NextWave();
+            }
+        }
+    }
+    public void ResetGame()
+    {
+
+    }
+}

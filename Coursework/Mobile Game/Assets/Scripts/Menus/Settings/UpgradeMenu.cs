@@ -11,6 +11,7 @@ public class UpgradeMenu : MonoBehaviour
     public List<GameObject> shieldDefences = new List<GameObject>();
     //Button GameObjects
     private GameObject upgradeShieldButton;
+    private GameObject upgradeMissileButton;
 
     private void OnEnable()
     {
@@ -89,6 +90,8 @@ public class UpgradeMenu : MonoBehaviour
     }
     public void MissileDefence(GameObject button)
     {
+        //Set the upgrade missile button to the button that triggered the function
+        upgradeMissileButton = button;
         //Once it has started lower the spawn interval
         if(Missile_Spawner.instance.spawnMissilesCoroutine != null && Missile_Spawner.instance.spawnInterval > 5)
         {
@@ -96,5 +99,9 @@ public class UpgradeMenu : MonoBehaviour
         }
         //Spawn missiles
         Missile_Spawner.instance.StartSpawningMissiles();
+        if(Missile_Spawner.instance.spawnInterval <= 5)
+        {
+            upgradeMissileButton.GetComponent<Image>().color = Color.red;
+        }
     }
 }

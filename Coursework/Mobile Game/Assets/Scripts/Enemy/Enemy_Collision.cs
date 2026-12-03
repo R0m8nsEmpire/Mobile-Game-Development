@@ -12,6 +12,10 @@ public class Enemy_Collision : MonoBehaviour
         ProgressStore.Instance.Tracker.OnEnemyDefeated();
 
         //If the player hits something then disable it
+        if (collision.gameObject.CompareTag("Defence"))
+        {
+            Wave_Manager.instance.CashToGive += 100;
+        }
         gameObject.SetActive(false);
     }
 }
