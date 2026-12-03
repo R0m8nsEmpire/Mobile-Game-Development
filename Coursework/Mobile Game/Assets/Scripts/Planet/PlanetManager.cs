@@ -7,7 +7,7 @@ public class PlanetManager : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         planetHealth -= 10;
-        Debug.Log("HIT" + planetHealth);
+        //Debug.Log("HIT" + planetHealth);
         //collision.gameObject.SetActive(false);
     }
 }
