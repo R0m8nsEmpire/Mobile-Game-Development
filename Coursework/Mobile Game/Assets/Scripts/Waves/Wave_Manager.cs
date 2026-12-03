@@ -1,6 +1,5 @@
 using UnityEngine;
 using TMPro;
-using Unity.VisualScripting;
 
 public class Wave_Manager : MonoBehaviour
 {
@@ -54,6 +53,7 @@ public class Wave_Manager : MonoBehaviour
         Debug.Log("Wave Over");
         waveNumber++;
         waveNumberText.text = "Wave: " + waveNumber;
+        Money_Manager.instance.AddNewCash(CashToGive);
         //Check end of planet stuff
         if(waveNumber > 10)
         {

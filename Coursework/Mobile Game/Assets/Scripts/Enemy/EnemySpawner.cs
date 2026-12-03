@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
-using Unity.VisualScripting;
+using System.Linq;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -82,6 +82,8 @@ public class EnemySpawner : MonoBehaviour
             }
             yield return new WaitForSeconds(spawnDelay);
         }
+        // If enemiesSpawned is a List<GameObject>:
+        yield return new WaitUntil(() => enemyType1.All(obj => !obj.activeInHierarchy));
         spawningEnemies = null;
         Wave_Manager.instance.WaveFinished();
         yield return null;

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.UI;
@@ -12,6 +13,11 @@ public class UpgradeMenu : MonoBehaviour
     //Button GameObjects
     private GameObject upgradeShieldButton;
     private GameObject upgradeMissileButton;
+    //Upgrade Texts and Prices
+    [SerializeField] TextMeshProUGUI shieldName;
+    [SerializeField] TextMeshProUGUI shieldPrice;
+    [SerializeField] TextMeshProUGUI missileName;
+    [SerializeField] TextMeshProUGUI priceName;
 
     private void OnEnable()
     {
