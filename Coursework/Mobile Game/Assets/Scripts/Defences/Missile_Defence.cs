@@ -24,6 +24,10 @@ public class Missile_Defence : MonoBehaviour
             Debug.Log("Get a new target");
             //If it has no target then get a new one
             target = Missile_Spawner.instance.GetTarget();
+            if(target == null)
+            {
+                gameObject.SetActive(false);
+            }
         }
     }
     private void OnCollisionEnter2D(Collision2D collision)

@@ -1,5 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
+using Unity.VisualScripting;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -19,6 +21,10 @@ public class EnemySpawner : MonoBehaviour
     public float spawnDistanceY = 6;
     //Enemy 1 controller gameobject
     [SerializeField] GameObject enemy_1_Controller_GameObject;
+    //Amount of enemies currently spawned
+    public int enemiesSpawned;
+    //Spawning coroutine
+    public Coroutine spawningEnemies;
 
     private void Awake()
     {
@@ -47,6 +53,33 @@ public class EnemySpawner : MonoBehaviour
         spawnDistanceY = cam.orthographicSize + 1;
         spawnDistanceX = (cam.orthographicSize * cam.aspect) + 1;
     }
+    public void StartWave(float delay, int amount)
+    {
+        spawningEnemies = StartCoroutine(SpawnEnemies(delay, amount));
+    }
+    public IEnumerator SpawnEnemies(float spawnDelay, int amountToSpawn)
+    {
+        while (amountToSpawn > enemiesSpawned)
+        {
+            //Get an enemy from the object pool
+            GameObject enemy = GetEnemyType1Objects();
+            //Check to make sure it actually got one
+            if (enemy != null)
+            {
+                //Spawn it randomly off screen
+                float randomX = RandomSpawnPos(-spawnDistanceX, -spawnDistanceX, spawnDistanceX, spawnDistanceX);
+                float randomY = RandomSpawnPos(-spawnDistanceY, -spawnDistanceY, spawnDistanceY, spawnDistanceY);
+                enemy.transform.position = new Vector2(randomX, randomY);
+                enemy.SetActive(true);
+                enemiesSpawned++;
+                yield return null;
+            }
+            yield return new WaitForSeconds(spawnDelay);
+        }
+        Wave_Manager.instance.WaveFinished();
+        spawningEnemies = null;
+        yield return null;
+    }
     //Get an object pooled enemy type 1
     public GameObject GetEnemyType1Objects()
     {
@@ -58,5 +91,17 @@ public class EnemySpawner : MonoBehaviour
             }
         }
         return null;
+    }
+    //Randomly spawn an enemy within these bounds
+    private float RandomSpawnPos(float min1, float max1, float min2, float max2)
+    {
+        if (Random.value < 0.5f)
+        {
+            return Random.Range(min1, max1);
+        }
+        else
+        {
+            return Random.Range(min2, max2);
+        }
     }
 }
