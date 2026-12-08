@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.UI;
@@ -10,8 +11,33 @@ public class UpgradeMenu : MonoBehaviour
     //DEFENCES
     public List<GameObject> shieldDefences = new List<GameObject>();
     //Button GameObjects
-    private GameObject upgradeShieldButton;
-    private GameObject upgradeMissileButton;
+    [SerializeField] GameObject upgradeShieldButton;
+    [SerializeField] GameObject upgradeMissileButton;
+    private Button shieldButtonComponent;
+    private Button missileButtonComponent;
+    private Image shieldButtonImage;
+    private Image missileButtonImage;
+    //Set shield defences active to 0
+    private int shieldDefencesActive = 0;
+    //Upgrade Texts and Prices
+    [SerializeField] TextMeshProUGUI shieldName;
+    [SerializeField] TextMeshProUGUI shieldPrice;
+    [SerializeField] TextMeshProUGUI missileName;
+    [SerializeField] TextMeshProUGUI missilePrice;
+    //Prices for upgrades
+    public static int shieldMoneyPrice = 150;
+    public static int missileMoneyPrice = 100;
+
+    private void Start()
+    {
+        shieldButtonComponent = upgradeShieldButton.GetComponent<Button>();
+        missileButtonComponent = upgradeMissileButton.GetComponent<Button>();
+        shieldButtonImage = upgradeShieldButton.GetComponent<Image>();
+        missileButtonImage = upgradeMissileButton.GetComponent<Image>();
+
+        missilePrice.text = "$" + missileMoneyPrice;
+        shieldPrice.text = "$" + shieldMoneyPrice;
+    }
 
     private void OnEnable()
     {
@@ -23,6 +49,8 @@ public class UpgradeMenu : MonoBehaviour
     }
     private void Update()
     {
+        //Run UIButton
+        UIButtons();
         //Only run if the upgrade menu is open
         if (upgradeMenu.activeSelf)
         {
@@ -47,6 +75,31 @@ public class UpgradeMenu : MonoBehaviour
             }
         }
     }
+    private void UIButtons()
+    {
+        //Can the player afford the upgrade
+        if(Money_Manager.instance.money >= shieldMoneyPrice)
+        {
+            shieldButtonImage.color = Color.white;
+            shieldButtonComponent.interactable = true;
+        }
+        else
+        {
+            shieldButtonImage.color = Color.red;
+            shieldButtonComponent.interactable = false;
+        }
+        //Can the player afford the upgrade
+        if (Money_Manager.instance.money >= missileMoneyPrice)
+        {
+            missileButtonImage.color = Color.white;
+            missileButtonComponent.interactable = true;
+        }
+        else
+        {
+            missileButtonImage.color = Color.red;
+            missileButtonComponent.interactable = false;
+        }
+    }
     //BUTTON SETTINGS
     //Show the Upgrade menu
     public void ShowUpgrades()
@@ -62,13 +115,6 @@ public class UpgradeMenu : MonoBehaviour
     //DEFENCE UPGRADE
     public void ShieldDefence(GameObject button)
     {
-        //Set shield defences active to 0
-        int shieldDefencesActive = 0;
-        //Set the upgrade button to the button that triggered the function
-        if(upgradeShieldButton == null)
-        {
-            upgradeShieldButton = button;
-        }
         //Iterate through the shield defences
         for (int i = 0; i < shieldDefences.Count; i++)
         {
@@ -77,11 +123,18 @@ public class UpgradeMenu : MonoBehaviour
             //If they are all active, then set the button color to red
             if (shieldDefencesActive == shieldDefences.Count)
             {
-                upgradeShieldButton.GetComponent<Image>().color = Color.red;
+                shieldButtonImage.color = Color.red;
+                shieldPrice.text = "$---";
+            }
+            else
+            {
+                shieldMoneyPrice = Mathf.RoundToInt(shieldMoneyPrice * 1.25f);
+                shieldPrice.text = "$" + shieldMoneyPrice;
             }
             //If the upgrade isn't active, then activate it
             if (!shieldDefences[i].activeInHierarchy)
             {
+                Money_Manager.instance.money -= shieldMoneyPrice;
                 shieldDefences[i].SetActive(true);
                 //Return to stop the iterate loop going through them all
                 return;
@@ -90,18 +143,27 @@ public class UpgradeMenu : MonoBehaviour
     }
     public void MissileDefence(GameObject button)
     {
-        //Set the upgrade missile button to the button that triggered the function
-        upgradeMissileButton = button;
         //Once it has started lower the spawn interval
         if(Missile_Spawner.instance.spawnMissilesCoroutine != null && Missile_Spawner.instance.spawnInterval > 5)
         {
             Missile_Spawner.instance.spawnInterval--;
+            Money_Manager.instance.money -= missileMoneyPrice;
         }
-        //Spawn missiles
-        Missile_Spawner.instance.StartSpawningMissiles();
+        if(Missile_Spawner.instance.spawnMissilesCoroutine == null)
+        {
+            //Spawn missiles
+            Missile_Spawner.instance.StartSpawningMissiles();
+            Money_Manager.instance.money -= missileMoneyPrice;
+        }
         if(Missile_Spawner.instance.spawnInterval <= 5)
         {
-            upgradeMissileButton.GetComponent<Image>().color = Color.red;
+            missileButtonImage.color = Color.red;
+            missilePrice.text = "$---";
+        }
+        else
+        {
+            missileMoneyPrice = Mathf.RoundToInt(missileMoneyPrice * 1.25f);
+            missilePrice.text = "$" + missileMoneyPrice;
         }
     }
 }
