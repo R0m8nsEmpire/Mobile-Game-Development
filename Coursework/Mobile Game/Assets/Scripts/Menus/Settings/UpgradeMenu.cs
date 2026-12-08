@@ -165,6 +165,5 @@ public class UpgradeMenu : MonoBehaviour
             missileMoneyPrice = Mathf.RoundToInt(missileMoneyPrice * 1.25f);
             missilePrice.text = "$" + missileMoneyPrice;
         }
-            
     }
 }
