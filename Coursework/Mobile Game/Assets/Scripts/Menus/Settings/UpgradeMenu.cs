@@ -19,7 +19,9 @@ public class UpgradeMenu : MonoBehaviour
     private Image shieldButtonImage;
     private Image missileButtonImage;
     //Set shield defences active to 0
-    private int shieldDefencesActive = 0;
+    public int shieldDefencesActive = 0;
+    //Are we spawning missiles
+    public bool spawningMissiles = false;
     //Upgrade Texts and Prices
     [SerializeField] TextMeshProUGUI shieldName;
     [SerializeField] TextMeshProUGUI shieldPrice;
@@ -41,6 +43,8 @@ public class UpgradeMenu : MonoBehaviour
 
         missilePrice.text = "$" + missileMoneyPrice;
         shieldPrice.text = "$" + shieldMoneyPrice;
+
+        OnGameLoad();
     }
 
     private void OnEnable()
@@ -122,27 +126,27 @@ public class UpgradeMenu : MonoBehaviour
         //Iterate through the shield defences
         for (int i = 0; i < shieldDefences.Count; i++)
         {
-            //Add 1 to how many is active
-            shieldDefencesActive++;
+            //If the upgrade isn't active, then activate it
+            if (!shieldDefences[i].activeInHierarchy)
+            {
+                //Add 1 to how many is active
+                shieldDefencesActive++;
+                //Take the money from the player and activate the shield defence
+                Money_Manager.instance.money -= shieldMoneyPrice;
+                shieldDefences[i].SetActive(true);
+                //Increase the price of the next upgrade by 25%
+                shieldMoneyPrice = Mathf.RoundToInt(shieldMoneyPrice * 1.25f);
+                //Set the text to the new price
+                shieldPrice.text = "$" + shieldMoneyPrice;
+                //Return to stop the iterate loop going through them all
+                return;
+            }
             //If they are all active, then set the button color to red
             if (shieldDefencesActive == shieldDefences.Count)
             {
                 shieldButtonImage.color = Color.red;
                 shieldPrice.text = "$---";
-            }
-            else
-            {
-                shieldMoneyPrice = Mathf.RoundToInt(shieldMoneyPrice * 1.25f);
-                shieldPrice.text = "$" + shieldMoneyPrice;
-            }
-            //If the upgrade isn't active, then activate it
-            if (!shieldDefences[i].activeInHierarchy)
-            {
-                Money_Manager.instance.money -= shieldMoneyPrice;
-                shieldDefences[i].SetActive(true);
-                //Return to stop the iterate loop going through them all
-                return;
-            }
+            } 
         }
     }
     public void MissileDefence()
@@ -156,6 +160,7 @@ public class UpgradeMenu : MonoBehaviour
         if(Missile_Spawner.instance.spawnMissilesCoroutine == null)
         {
             //Spawn missiles
+            spawningMissiles = true;
             Missile_Spawner.instance.StartSpawningMissiles();
             Money_Manager.instance.money -= missileMoneyPrice;
         }
@@ -166,13 +171,60 @@ public class UpgradeMenu : MonoBehaviour
         }
         else
         {
+            //Increase the price of the next upgrade by 25%
             missileMoneyPrice = Mathf.RoundToInt(missileMoneyPrice * 1.25f);
+            //Set the text to the new price
             missilePrice.text = "$" + missileMoneyPrice;
         }
     }
-
     public void OnGameLoad()
     {
-
+        //Set she shield text
+        if(shieldDefencesActive == shieldDefences.Count)
+        {
+            shieldButtonImage.color = Color.red;
+            shieldPrice.text = "$---";
+        }
+        else
+        {
+            shieldPrice.text = "$" + shieldMoneyPrice;
+        }
+        //Set the missile text
+        if (spawningMissiles)
+        {
+            //If missiles are spawning, then start spawning missiles
+            Missile_Spawner.instance.StartSpawningMissiles();
+            //If missiles are spawning and the spawn interval is less than or equal to 5
+            if (Missile_Spawner.instance.spawnInterval <= 5)
+            {
+                missileButtonImage.color = Color.red;
+                missilePrice.text = "$---";
+            }
+            else
+            {
+                //If missiles are spawning and the spawn interval is greater than 5
+                missilePrice.text = "$" + missileMoneyPrice;
+            }
+        }
+        else
+        {
+            //If missiles are not spawning, then set the price to the default price
+            missilePrice.text = "$" + missileMoneyPrice;
+        }
+        LoadShieldDefences();
+    }
+    private void LoadShieldDefences()
+    {
+        int activeCount = 0;
+        //Iterate through the shield defences
+        for (int i = 0; i < shieldDefences.Count; i++)
+        {
+            //If the defence is not active then activate it 
+            if (!shieldDefences[i].activeInHierarchy && activeCount < shieldDefencesActive)
+            {
+                shieldDefences[i].SetActive(true);
+                activeCount++;
+            }
+        }
     }
 }

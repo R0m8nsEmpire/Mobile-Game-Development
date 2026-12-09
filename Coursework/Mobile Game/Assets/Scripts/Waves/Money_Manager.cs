@@ -26,4 +26,8 @@ public class Money_Manager : MonoBehaviour
         money += moneyToAdd;
         moneyText.text = "$" + money;
     }
+    private void Update()
+    {
+        moneyText.text = "$" + money;
+    }
 }

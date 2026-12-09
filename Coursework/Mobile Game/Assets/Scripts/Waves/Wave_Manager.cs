@@ -27,7 +27,6 @@ public class Wave_Manager : MonoBehaviour
     private void Start()
     {
         CashToGive = 0;
-        waveNumber = 1;
         waveNumberText.text = "Wave: " + waveNumber;
     }
     public void AutoWave()
@@ -81,5 +80,10 @@ public class Wave_Manager : MonoBehaviour
     public void ResetGame()
     {
 
+    }
+
+    private void Update()
+    {
+        waveNumberText.text = "Wave: " + waveNumber;
     }
 }

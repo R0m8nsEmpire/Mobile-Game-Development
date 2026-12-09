@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PersistentSaving : MonoBehaviour
 {
@@ -10,8 +11,10 @@ public class PersistentSaving : MonoBehaviour
     {
         public int money;
         public int waveNumber;
-        public int shieldMoneyPrice;
-        public int missileMoneyPrice;
+        public int shieldMoneyPrice = 150;
+        public int missileMoneyPrice = 100;
+        public bool spawningMissiles;
+        public int shieldDefencesActive;
     }
     private void Awake()
     {
@@ -37,11 +40,27 @@ public class PersistentSaving : MonoBehaviour
             Wave_Manager.instance.waveNumber = saveData.waveNumber;
             UpgradeMenu.instance.shieldMoneyPrice = saveData.shieldMoneyPrice;
             UpgradeMenu.instance.missileMoneyPrice = saveData.missileMoneyPrice;
+            UpgradeMenu.instance.spawningMissiles = saveData.spawningMissiles;
+            UpgradeMenu.instance.shieldDefencesActive = saveData.shieldDefencesActive;
         }
         else
         {
             Debug.Log("No Save Found");
+            ResetAllData();
         }
+    }
+    //Reset all data to default values
+    public void ResetAllData()
+    {
+        Money_Manager.instance.money = 100;
+        Wave_Manager.instance.waveNumber = 1;
+        UpgradeMenu.instance.shieldMoneyPrice = 150;
+        UpgradeMenu.instance.missileMoneyPrice = 100;
+        UpgradeMenu.instance.spawningMissiles = false;
+        UpgradeMenu.instance.shieldDefencesActive = 0;
+        SaveData();
+        //Reload the Scene to apply the changes
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
     [ContextMenu("Save Game Data")]
     public void SaveData()
@@ -53,6 +72,8 @@ public class PersistentSaving : MonoBehaviour
             waveNumber = Wave_Manager.instance.waveNumber,
             shieldMoneyPrice = UpgradeMenu.instance.shieldMoneyPrice,
             missileMoneyPrice = UpgradeMenu.instance.missileMoneyPrice,
+            spawningMissiles = UpgradeMenu.instance.spawningMissiles,
+            shieldDefencesActive = UpgradeMenu.instance.shieldDefencesActive,
         });
         //Write and make the file to this location
         File.WriteAllText(savePath, json);
