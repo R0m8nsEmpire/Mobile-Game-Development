@@ -9,7 +9,7 @@ public class Wave_Manager : MonoBehaviour
     public bool autoWave = false;
 
     public static Wave_Manager instance;
-    private int waveNumber = 1;
+    public int waveNumber = 1;
     [SerializeField] TextMeshProUGUI waveNumberText;
 
     public int CashToGive;

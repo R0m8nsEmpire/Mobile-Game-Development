@@ -5,6 +5,7 @@ using UnityEngine.InputSystem.EnhancedTouch;
 using UnityEngine.UI;
 public class UpgradeMenu : MonoBehaviour
 {
+    public static UpgradeMenu instance;
     //Buttons
     [SerializeField] GameObject[] hideButtons;
     [SerializeField] GameObject upgradeMenu;
@@ -25,9 +26,12 @@ public class UpgradeMenu : MonoBehaviour
     [SerializeField] TextMeshProUGUI missileName;
     [SerializeField] TextMeshProUGUI missilePrice;
     //Prices for upgrades
-    public static int shieldMoneyPrice = 150;
-    public static int missileMoneyPrice = 100;
-
+    public int shieldMoneyPrice = 150;
+    public int missileMoneyPrice = 100;
+    private void Awake()
+    {
+        instance = this;
+    }
     private void Start()
     {
         shieldButtonComponent = upgradeShieldButton.GetComponent<Button>();
@@ -113,7 +117,7 @@ public class UpgradeMenu : MonoBehaviour
         }
     }
     //DEFENCE UPGRADE
-    public void ShieldDefence(GameObject button)
+    public void ShieldDefence()
     {
         //Iterate through the shield defences
         for (int i = 0; i < shieldDefences.Count; i++)
@@ -141,7 +145,7 @@ public class UpgradeMenu : MonoBehaviour
             }
         }
     }
-    public void MissileDefence(GameObject button)
+    public void MissileDefence()
     {
         //Once it has started lower the spawn interval
         if(Missile_Spawner.instance.spawnMissilesCoroutine != null && Missile_Spawner.instance.spawnInterval > 5)
@@ -165,5 +169,10 @@ public class UpgradeMenu : MonoBehaviour
             missileMoneyPrice = Mathf.RoundToInt(missileMoneyPrice * 1.25f);
             missilePrice.text = "$" + missileMoneyPrice;
         }
+    }
+
+    public void OnGameLoad()
+    {
+
     }
 }
