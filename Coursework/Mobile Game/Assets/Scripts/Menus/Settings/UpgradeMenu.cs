@@ -14,10 +14,13 @@ public class UpgradeMenu : MonoBehaviour
     //Button GameObjects
     [SerializeField] GameObject upgradeShieldButton;
     [SerializeField] GameObject upgradeMissileButton;
+    [SerializeField] GameObject convertCashButton;
     private Button shieldButtonComponent;
     private Button missileButtonComponent;
+    private Button convertCashButtonComponent;
     private Image shieldButtonImage;
     private Image missileButtonImage;
+    private Image convertCashButtonImage;
     //Set shield defences active to 0
     public int shieldDefencesActive = 0;
     //Are we spawning missiles
@@ -38,13 +41,13 @@ public class UpgradeMenu : MonoBehaviour
     {
         shieldButtonComponent = upgradeShieldButton.GetComponent<Button>();
         missileButtonComponent = upgradeMissileButton.GetComponent<Button>();
+        convertCashButtonComponent = convertCashButton.GetComponent<Button>();
         shieldButtonImage = upgradeShieldButton.GetComponent<Image>();
         missileButtonImage = upgradeMissileButton.GetComponent<Image>();
+        convertCashButtonImage = convertCashButton.GetComponent<Image>();
 
         missilePrice.text = "$" + missileMoneyPrice;
         shieldPrice.text = "$" + shieldMoneyPrice;
-
-        OnGameLoad();
     }
 
     private void OnEnable()
@@ -86,7 +89,7 @@ public class UpgradeMenu : MonoBehaviour
     private void UIButtons()
     {
         //Can the player afford the upgrade
-        if(Money_Manager.instance.money >= shieldMoneyPrice)
+        if(Money_Manager.instance.money >= shieldMoneyPrice && shieldDefencesActive < shieldDefences.Count)
         {
             shieldButtonImage.color = Color.white;
             shieldButtonComponent.interactable = true;
@@ -97,7 +100,7 @@ public class UpgradeMenu : MonoBehaviour
             shieldButtonComponent.interactable = false;
         }
         //Can the player afford the upgrade
-        if (Money_Manager.instance.money >= missileMoneyPrice)
+        if (Money_Manager.instance.money >= missileMoneyPrice && Missile_Spawner.instance.spawnInterval > 5)
         {
             missileButtonImage.color = Color.white;
             missileButtonComponent.interactable = true;
@@ -106,6 +109,17 @@ public class UpgradeMenu : MonoBehaviour
         {
             missileButtonImage.color = Color.red;
             missileButtonComponent.interactable = false;
+        }
+        //Can the player afford the upgrade
+        if(Money_Manager.instance.rebirths >= 5)
+        {
+            convertCashButtonImage.color = Color.white;
+            convertCashButtonComponent.interactable = true;
+        }
+        else
+        {
+            convertCashButtonImage.color = Color.red;
+            convertCashButtonComponent.interactable = false;
         }
     }
     //BUTTON SETTINGS
@@ -123,6 +137,8 @@ public class UpgradeMenu : MonoBehaviour
     //DEFENCE UPGRADE
     public void ShieldDefence()
     {
+        Debug.Log("Shield Defence Upgrade Button Pressed");
+        float priceMultiplier = 2;
         //Iterate through the shield defences
         for (int i = 0; i < shieldDefences.Count; i++)
         {
@@ -134,25 +150,38 @@ public class UpgradeMenu : MonoBehaviour
                 //Take the money from the player and activate the shield defence
                 Money_Manager.instance.money -= shieldMoneyPrice;
                 shieldDefences[i].SetActive(true);
-                //Increase the price of the next upgrade by 25%
-                shieldMoneyPrice = Mathf.RoundToInt(shieldMoneyPrice * 1.25f);
+                //Increase the price of the next upgrade by the price multiplier
+                shieldMoneyPrice = Mathf.RoundToInt(shieldMoneyPrice * priceMultiplier);
+                //Increase the price multiplier
+                priceMultiplier += 1f;
                 //Set the text to the new price
                 shieldPrice.text = "$" + shieldMoneyPrice;
+
+                //If they are all active, then set the button color to red
+                if (shieldDefencesActive == shieldDefences.Count)
+                {
+                    shieldButtonImage.color = Color.red;
+                    shieldPrice.text = "$---";
+                }
+
                 //Return to stop the iterate loop going through them all
                 return;
             }
+
             //If they are all active, then set the button color to red
             if (shieldDefencesActive == shieldDefences.Count)
             {
                 shieldButtonImage.color = Color.red;
                 shieldPrice.text = "$---";
-            } 
+            }
         }
     }
     public void MissileDefence()
     {
+        Debug.Log("Missile Defence Upgrade Button Pressed");
+        float priceMultiplier = 2;
         //Once it has started lower the spawn interval
-        if(Missile_Spawner.instance.spawnMissilesCoroutine != null && Missile_Spawner.instance.spawnInterval > 5)
+        if (Missile_Spawner.instance.spawnMissilesCoroutine != null && Missile_Spawner.instance.spawnInterval > 5)
         {
             Missile_Spawner.instance.spawnInterval--;
             Money_Manager.instance.money -= missileMoneyPrice;
@@ -171,16 +200,28 @@ public class UpgradeMenu : MonoBehaviour
         }
         else
         {
-            //Increase the price of the next upgrade by 25%
-            missileMoneyPrice = Mathf.RoundToInt(missileMoneyPrice * 1.25f);
+            //Increase the price of the next upgrade by the price multiplier
+            missileMoneyPrice = Mathf.RoundToInt(missileMoneyPrice * priceMultiplier);
+            //Increase the price multiplier
+            priceMultiplier += 1f;
             //Set the text to the new price
             missilePrice.text = "$" + missileMoneyPrice;
+        }
+    }
+    public void ConvertCash()
+    {
+        Debug.Log("Convert Cash Button Pressed");
+        //If the player has 5 or more rebirths, then convert cash
+        if(Money_Manager.instance.rebirths >= 5)
+        {
+            Money_Manager.instance.rebirths -= 5;
+            Money_Manager.instance.money += 5000;
         }
     }
     public void OnGameLoad()
     {
         //Set she shield text
-        if(shieldDefencesActive == shieldDefences.Count)
+        if (shieldDefencesActive == shieldDefences.Count)
         {
             shieldButtonImage.color = Color.red;
             shieldPrice.text = "$---";

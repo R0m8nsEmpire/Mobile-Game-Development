@@ -28,6 +28,7 @@ public class EnemySpawner : MonoBehaviour
     //Spawning coroutine
     public Coroutine spawningEnemies;
 
+
     private void Awake()
     {
         if(instance == null)
@@ -41,6 +42,7 @@ public class EnemySpawner : MonoBehaviour
     }
     private void Start()
     {
+        cam = camObj.GetComponent<Camera>();
         //Object pool enemy type 1's
         for (int i = 0; i < amountToSpawn; i++)
         {
@@ -54,7 +56,6 @@ public class EnemySpawner : MonoBehaviour
     private void Update()
     {
         //Get the camera and set the spawn distances to spawn off camera.
-        cam = camObj.GetComponent<Camera>();
         spawnDistanceY = cam.orthographicSize + 0.5f;
         spawnDistanceX = (cam.orthographicSize * cam.aspect) + 0.5f;
     }

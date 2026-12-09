@@ -15,6 +15,8 @@ public class PersistentSaving : MonoBehaviour
         public int missileMoneyPrice = 100;
         public bool spawningMissiles;
         public int shieldDefencesActive;
+        public int rebirths;
+        public int amountOfEnemiesToSpawn;
     }
     private void Awake()
     {
@@ -31,6 +33,7 @@ public class PersistentSaving : MonoBehaviour
         //Check if a file exists
         if (File.Exists(savePath))
         {
+            Debug.Log("Loading Save Data");
             //Get the save from the location
             string json = File.ReadAllText(savePath);
             //Get the saved data
@@ -42,6 +45,11 @@ public class PersistentSaving : MonoBehaviour
             UpgradeMenu.instance.missileMoneyPrice = saveData.missileMoneyPrice;
             UpgradeMenu.instance.spawningMissiles = saveData.spawningMissiles;
             UpgradeMenu.instance.shieldDefencesActive = saveData.shieldDefencesActive;
+            Money_Manager.instance.rebirths = saveData.rebirths;
+            Wave_Manager.instance.amountOfEnemiesToSpawn = saveData.amountOfEnemiesToSpawn;
+            //Debug the loaded data
+            UpgradeMenu.instance.OnGameLoad();
+            Debug.Log(json);
         }
         else
         {
@@ -52,12 +60,15 @@ public class PersistentSaving : MonoBehaviour
     //Reset all data to default values
     public void ResetAllData()
     {
+        Debug.Log("Resetting All Data");
         Money_Manager.instance.money = 100;
         Wave_Manager.instance.waveNumber = 1;
         UpgradeMenu.instance.shieldMoneyPrice = 150;
         UpgradeMenu.instance.missileMoneyPrice = 100;
         UpgradeMenu.instance.spawningMissiles = false;
         UpgradeMenu.instance.shieldDefencesActive = 0;
+        Money_Manager.instance.rebirths = 0;
+        Wave_Manager.instance.amountOfEnemiesToSpawn = 5;
         SaveData();
         //Reload the Scene to apply the changes
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -65,6 +76,7 @@ public class PersistentSaving : MonoBehaviour
     [ContextMenu("Save Game Data")]
     public void SaveData()
     {
+        Debug.Log("Saving Game Data");
         //Write a new json file with this info
         string json = JsonUtility.ToJson(new Save
         {
@@ -74,20 +86,17 @@ public class PersistentSaving : MonoBehaviour
             missileMoneyPrice = UpgradeMenu.instance.missileMoneyPrice,
             spawningMissiles = UpgradeMenu.instance.spawningMissiles,
             shieldDefencesActive = UpgradeMenu.instance.shieldDefencesActive,
+            rebirths = Money_Manager.instance.rebirths,
+            amountOfEnemiesToSpawn = Wave_Manager.instance.amountOfEnemiesToSpawn
         });
         //Write and make the file to this location
         File.WriteAllText(savePath, json);
-        Debug.Log("Save data found");
     }
     private void OnApplicationFocus(bool focus)
     {
         if (!focus)
         {
             SaveData();
-        }
-        else
-        {
-            LoadData();
         }
     }
     private void OnApplicationPause(bool pause)
