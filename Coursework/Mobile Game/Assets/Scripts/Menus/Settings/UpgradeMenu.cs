@@ -88,10 +88,12 @@ public class UpgradeMenu : MonoBehaviour
     }
     private void UIButtons()
     {
+        ColorUtility.TryParseHtmlString("#7FB3FF", out Color customColor);
         //Can the player afford the upgrade
-        if(Money_Manager.instance.money >= shieldMoneyPrice && shieldDefencesActive < shieldDefences.Count)
+        if (Money_Manager.instance.money >= shieldMoneyPrice && shieldDefencesActive < shieldDefences.Count)
         {
-            shieldButtonImage.color = Color.white;
+            
+            shieldButtonImage.color = customColor;
             shieldButtonComponent.interactable = true;
         }
         else
@@ -102,7 +104,7 @@ public class UpgradeMenu : MonoBehaviour
         //Can the player afford the upgrade
         if (Money_Manager.instance.money >= missileMoneyPrice && Missile_Spawner.instance.spawnInterval > 5)
         {
-            missileButtonImage.color = Color.white;
+            missileButtonImage.color = customColor;
             missileButtonComponent.interactable = true;
         }
         else
@@ -113,7 +115,7 @@ public class UpgradeMenu : MonoBehaviour
         //Can the player afford the upgrade
         if(Money_Manager.instance.rebirths >= 5)
         {
-            convertCashButtonImage.color = Color.white;
+            convertCashButtonImage.color = customColor;
             convertCashButtonComponent.interactable = true;
         }
         else

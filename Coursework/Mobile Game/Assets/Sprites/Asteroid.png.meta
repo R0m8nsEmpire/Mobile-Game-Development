@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 104e0129eadca0441ba8f7e0307947c6
+guid: 17846c6c9cce87042b10e74feddb266f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 179173025687594190
-    second: Sprite-0003-Sheet_0
-  - first:
-      213: 249474559980975759
-    second: Sprite-0003-Sheet_1
-  - first:
-      213: 7999969274959407159
-    second: Sprite-0003-Sheet_2
-  - first:
-      213: -1467934737977065176
-    second: Sprite-0003-Sheet_3
+      213: -1839377291145181718
+    second: Asteroid_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,12 +46,12 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 16
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -122,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Sprite-0003-Sheet_0
+      name: Asteroid_0
       rect:
         serializedVersion: 2
-        x: 4
-        y: 1
-        width: 8
-        height: 14
+        x: 0
+        y: 0
+        width: 16
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -137,74 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ec4e075eaec8c7200800000000000000
-      internalID: 179173025687594190
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sprite-0003-Sheet_1
-      rect:
-        serializedVersion: 2
-        x: 17
-        y: 1
-        width: 14
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f86b9206acf467300800000000000000
-      internalID: 249474559980975759
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sprite-0003-Sheet_2
-      rect:
-        serializedVersion: 2
-        x: 34
-        y: 2
-        width: 14
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 738aeff7ba9950f60800000000000000
-      internalID: 7999969274959407159
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Sprite-0003-Sheet_3
-      rect:
-        serializedVersion: 2
-        x: 50
-        y: 3
-        width: 12
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 821cb6d1229d0abe0800000000000000
-      internalID: -1467934737977065176
+      spriteID: ae50f5169183976e0800000000000000
+      internalID: -1839377291145181718
       vertices: []
       indices: 
       edges: []
@@ -223,10 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Sprite-0003-Sheet_0: 179173025687594190
-      Sprite-0003-Sheet_1: 249474559980975759
-      Sprite-0003-Sheet_2: 7999969274959407159
-      Sprite-0003-Sheet_3: -1467934737977065176
+      Asteroid_0: -1839377291145181718
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
