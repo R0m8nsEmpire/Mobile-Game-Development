@@ -16,6 +16,12 @@ public class Enemy_Collision : MonoBehaviour
         {
             Wave_Manager.instance.CashToGive += 100;
         }
+        if (collision.gameObject.CompareTag("Shield"))
+        {
+            collision.gameObject.SetActive(false);
+            Wave_Manager.instance.CashToGive += 100;
+            UpgradeMenu.instance.shieldDefencesActive--;
+        }
         gameObject.SetActive(false);
     }
 }

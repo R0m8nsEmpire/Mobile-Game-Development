@@ -101,6 +101,16 @@ public class UpgradeMenu : MonoBehaviour
             shieldButtonImage.color = Color.red;
             shieldButtonComponent.interactable = false;
         }
+        //Are there any upgrades for the shield available
+        if (shieldDefencesActive == shieldDefences.Count)
+        {
+            shieldButtonImage.color = Color.red;
+            shieldPrice.text = "$---";
+        }
+        else
+        {
+            shieldPrice.text = "$" + shieldMoneyPrice;
+        }
         //Can the player afford the upgrade
         if (Money_Manager.instance.money >= missileMoneyPrice && Missile_Spawner.instance.spawnInterval > 5)
         {
@@ -140,7 +150,7 @@ public class UpgradeMenu : MonoBehaviour
     public void ShieldDefence()
     {
         Debug.Log("Shield Defence Upgrade Button Pressed");
-        float priceMultiplier = 2;
+        //float priceMultiplier = 2;
         //Iterate through the shield defences
         for (int i = 0; i < shieldDefences.Count; i++)
         {
@@ -153,9 +163,9 @@ public class UpgradeMenu : MonoBehaviour
                 Money_Manager.instance.money -= shieldMoneyPrice;
                 shieldDefences[i].SetActive(true);
                 //Increase the price of the next upgrade by the price multiplier
-                shieldMoneyPrice = Mathf.RoundToInt(shieldMoneyPrice * priceMultiplier);
+                shieldMoneyPrice = Mathf.RoundToInt(shieldMoneyPrice);
                 //Increase the price multiplier
-                priceMultiplier += 1f;
+                //priceMultiplier += 1f;
                 //Set the text to the new price
                 shieldPrice.text = "$" + shieldMoneyPrice;
 

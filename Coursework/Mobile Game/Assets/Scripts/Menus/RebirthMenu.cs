@@ -23,7 +23,7 @@ public class RebirthMenu : MonoBehaviour
     {
         Money_Manager.instance.money = 100;
         Wave_Manager.instance.waveNumber = 1;
-        UpgradeMenu.instance.shieldMoneyPrice = 150;
+        UpgradeMenu.instance.shieldMoneyPrice = 300;
         UpgradeMenu.instance.missileMoneyPrice = 100;
         UpgradeMenu.instance.spawningMissiles = false;
         UpgradeMenu.instance.shieldDefencesActive = 0;
