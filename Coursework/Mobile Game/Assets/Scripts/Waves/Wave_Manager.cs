@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class Wave_Manager : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class Wave_Manager : MonoBehaviour
     public static Wave_Manager instance;
     public int waveNumber = 1;
     [SerializeField] TextMeshProUGUI waveNumberText;
+    [SerializeField] Image nextWaveImage;
+    [SerializeField] Image autoWaveImage;
 
     public int CashToGive;
     private void Awake()
@@ -32,6 +35,8 @@ public class Wave_Manager : MonoBehaviour
         {
             RebirthMenu.instance.OpenRebirthMenu();
         }
+        nextWaveImage.color = Color.green;
+        autoWaveImage.color = Color.green;
     }
     public void AutoWave()
     {
@@ -40,9 +45,19 @@ public class Wave_Manager : MonoBehaviour
         {
             NextWave();
         }
+
+        if(autoWave)
+        {
+            autoWaveImage.color = Color.red;
+        }
+        else
+        {
+            autoWaveImage.color = Color.green;
+        }
     }
     public void NextWave()
     {
+        nextWaveImage.color = Color.red;
         Debug.Log("Next Wave: " + waveNumber + "Amount: " + amountOfEnemiesToSpawn);
         //If enemies are not spawning, then start spawning enemies
         if(EnemySpawner.instance.spawningEnemies == null && waveNumber <= 10)
@@ -53,6 +68,7 @@ public class Wave_Manager : MonoBehaviour
     }
     public void WaveFinished()
     {
+        nextWaveImage.color = Color.green;
         PlanetManager.instance.planetHealth = 100;
         PlanetManager.instance.planetImage.color = PlanetManager.instance.healthGradient.Evaluate(PlanetManager.instance.planetHealth / 100);
         //End of wave stuff
