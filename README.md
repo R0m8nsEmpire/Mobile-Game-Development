@@ -23,15 +23,25 @@ Survive, progress, rebirth, and become stronger with every run!
 * 📱 Gravity Sensor Controls – Gameplay rotates around your phone using its built-in gravity sensor.
 * 🎨 Original Assets – All game assets are custom-made for this project.
 
+
 📲 Installation (Android)
+Installing the APK
+Download the latest APK from the Releases page.
+Enable Install unknown apps in your Android settings if required.
+Open the APK and tap Install.
+Launch the game and start defending the planets!
 
-1. Download the latest APK.
-2. Make sure Install unknown apps (unknown sources) is enabled in your Android settings.
-3. Open the downloaded APK file.
-4. Tap Install.
-5. Once installed, launch the game and start defending the planets!
+💻 Building From Source (Unity)
+Clone the repository using Git or download it as a ZIP and extract it.
+bash
+git clone "https://github.com/R0m8nsEmpire/Mobile-Game-Development.git"
 
-Note: Android may ask you to allow installation from your browser or file manager. You will need to grant permission to continue.
+Install Unity Hub and the Unity Editor version used by this project. Unity Version (6000.3.27f2)
+Open Unity Hub, click Add, and select the downloaded project folder under Coursework.
+Ensure Android Build Support, Android SDK & NDK Tools, and OpenJDK are installed.
+In Unity, go to File → Build Profiles, select Android, and switch platform if necessary.
+Configure your build settings and click Build to generate the APK.
+Transfer the APK to your Android device, install it, and play!
 
 🕹️ How To Play
 
@@ -46,6 +56,7 @@ Note: Android may ask you to allow installation from your browser or file manage
 🛠️ Development
 
 * Game Engine: Unity
+* Unity Version (6000.3.27f2)
 * Platform: Android
 * Controls: Device Gravity Sensor
 * Assets: Original, custom-made assets created specifically for the game.
